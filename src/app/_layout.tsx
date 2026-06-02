@@ -1,15 +1,38 @@
-import { DarkTheme, DefaultTheme, ThemeProvider } from 'expo-router';
-import { useColorScheme } from 'react-native';
+import { Stack } from "expo-router"
+import { StatusBar } from "expo-status-bar"
+import Toast from "react-native-toast-message"
 
-import { AnimatedSplashOverlay } from '@/components/animated-icon';
-import AppTabs from '@/components/app-tabs';
-
-export default function TabLayout() {
-  const colorScheme = useColorScheme();
+export default function RootLayout() {
   return (
-    <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
-      <AnimatedSplashOverlay />
-      <AppTabs />
-    </ThemeProvider>
-  );
+    <>
+      <StatusBar style="light" />
+      <Stack screenOptions={{ headerShown: false }}>
+        <Stack.Screen name="index" />
+        <Stack.Screen name="login" />
+        <Stack.Screen name="register" />
+        <Stack.Screen name="(tabs)" />
+        <Stack.Screen
+          name="detail/[id]"
+          options={{
+            headerShown: true,
+            headerTitle: "Detail Laporan",
+            headerStyle: { backgroundColor:"#7B0D1E" },
+            headerTintColor: "white",
+            headerTitleStyle: { fontWeight:"bold" }
+          }}
+        />
+        <Stack.Screen
+          name="edit/[id]"
+          options={{
+            headerShown: true,
+            headerTitle: "Edit Laporan",
+            headerStyle: { backgroundColor:"#7B0D1E" },
+            headerTintColor: "white",
+            headerTitleStyle: { fontWeight:"bold" }
+          }}
+        />
+      </Stack>
+      <Toast />
+    </>
+  )
 }
